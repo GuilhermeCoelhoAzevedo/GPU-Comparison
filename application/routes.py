@@ -1,5 +1,7 @@
-from application import app
+from application import app, client
 from flask import Flask, render_template, request, session, url_for, redirect, flash
+from application.models import Gpu
+from application.forms import gpuForm
 
 import google.oauth2.id_token
 from google.auth.transport import requests
@@ -21,6 +23,7 @@ def login():
         try:
             claims = google.oauth2.id_token.verify_firebase_token(id_token, firebase_request_adapter)
             
+            #CONTROL USER SESSION
             session['name']     = claims['name']
             session['email']    = claims['email']
 
@@ -40,3 +43,41 @@ def logout():
     session.pop('email', None)
 
     return redirect(url_for('login'))
+
+@app.route("/gpu", methods=['GET', 'POST'])
+def gpu():
+    #CHECK IF USER IS LOGGED IN
+    if not session.get('email'):
+        return redirect(url_for("index"))
+    
+    form = gpuForm()
+
+    #INSERT GPU IN THE DATABASE
+    with client.context():
+        if form.validate_on_submit():
+            id                              = form.id.data
+            manufracturer                   = form.manufracturer.data
+            date_issued                     = form.date_issued.data
+            geometryShader                  = form.geometryShader.data
+            tessellationShader              = form.tessellationShader.data
+            shaderInt16                     = form.shaderInt16.data
+            sparseBinding                   = form.sparseBinding.data
+            textureCompressionETC2          = form.textureCompressionETC2.data
+            vertexPipelineStoresAndAtomics  = form.vertexPipelineStoresAndAtomics.data
+
+            gpu = Gpu(id=id, 
+                    manufracturer=manufracturer,
+                    date_issued=date_issued,
+                    geometryShader=geometryShader,
+                    tessellationShader=tessellationShader,
+                    shaderInt16=shaderInt16,
+                    sparseBinding=sparseBinding,
+                    textureCompressionETC2=textureCompressionETC2,
+                    vertexPipelineStoresAndAtomics=vertexPipelineStoresAndAtomics
+                    )
+                    
+            gpu.put()
+
+            return redirect(url_for('index'))
+
+    return render_template('gpu.html', form=form)
