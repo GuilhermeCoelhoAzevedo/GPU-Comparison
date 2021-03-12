@@ -17,7 +17,7 @@
         
         {% for data in gpuData %}
         <tr>
-            <td><a href="">{{ data.key.id() }}</a></td>
+            <td><a href="{{ url_for('details', id=data.key.id()) }}">{{ data.key.id() }}</a></td>
         </tr>
         {% endfor %}
     </table>

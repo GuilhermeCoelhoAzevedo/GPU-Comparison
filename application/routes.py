@@ -83,3 +83,27 @@ def gpu():
             return redirect(url_for('index'))
 
     return render_template('gpu.html', form=form)
+
+@app.route("/details/<id>", methods=['GET', 'POST'])
+def details(id):
+    with client.context():   
+        gpuData = Gpu.get_by_id(id)
+
+        if not gpuData:
+            return redirect(url_for('index'))
+
+        form    = gpuForm()
+        
+        if request.method == 'GET':
+            form.id.data                                = gpuData.key.id()
+            form.id_hidden.data                         = gpuData.key.id()
+            form.manufracturer.data                     = gpuData.manufracturer
+            form.date_issued.data                       = gpuData.date_issued
+            form.geometryShader.data                    = gpuData.geometryShader
+            form.tessellationShader.data                = gpuData.tessellationShader
+            form.shaderInt16.data                       = gpuData.shaderInt16
+            form.sparseBinding.data                     = gpuData.sparseBinding
+            form.textureCompressionETC2.data            = gpuData.textureCompressionETC2
+            form.vertexPipelineStoresAndAtomics.data    = gpuData.vertexPipelineStoresAndAtomics
+
+    return render_template('details.html', gpuData=gpuData, form=form)
