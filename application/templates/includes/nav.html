@@ -1,0 +1,25 @@
+<nav class="navbar navbar-inverse">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{ url_for('index') }}">GPU Info</a>
+        </div>
+        
+        <ul class="nav navbar-nav">
+            <li class="{% if index %}active{% endif %}"><a href="{{ url_for('index') }}">Home</a></li>
+        </ul>
+        
+        {% if not session['email'] %}
+        <ul class="nav navbar-nav navbar-right">
+            <li class="{% if login %}active{% endif %}"><a href="{{ url_for('login') }}"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+        </ul>
+        {% else %}
+        <ul class="nav navbar-nav navbar-right">
+            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">{{ session['email'] }}<span class="caret"></span></a>
+                <ul class="dropdown-menu">
+                    <li><a id="sign-out" href="{{ url_for('logout') }}">Sign out</a></li>                    
+                </ul>
+            </li>
+        </ul>
+        {% endif %}
+    </div>
+</nav>
