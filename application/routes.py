@@ -11,7 +11,9 @@ firebase_request_adapter = requests.Request()
 @app.route("/")
 @app.route("/index")
 def index():
-    return render_template('index.html', index=True)
+    with client.context():
+        gpu = Gpu.query().order()
+        return render_template('index.html', index=True, gpuData=gpu)
 
 @app.route("/login", methods=['GET', 'POST'])
 def login():
@@ -55,8 +57,8 @@ def gpu():
     #INSERT GPU IN THE DATABASE
     with client.context():
         if form.validate_on_submit():
-            id                              = form.id.data
-            manufracturer                   = form.manufracturer.data
+            id                              = form.id.data.upper().strip()
+            manufracturer                   = form.manufracturer.data.upper().strip()
             date_issued                     = form.date_issued.data
             geometryShader                  = form.geometryShader.data
             tessellationShader              = form.tessellationShader.data

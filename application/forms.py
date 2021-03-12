@@ -1,7 +1,9 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, BooleanField
 from wtforms.fields.html5 import DateField
-from wtforms.validators import DataRequired
+from wtforms.validators import DataRequired, ValidationError
+
+from application.models import Gpu
 
 class gpuForm(FlaskForm):
     id                              = StringField("Name", validators=[DataRequired()])
@@ -15,3 +17,19 @@ class gpuForm(FlaskForm):
     textureCompressionETC2          = BooleanField("TextureCompressionETC2")
     vertexPipelineStoresAndAtomics  = BooleanField("VertexPipelineStoresAndAtomics")
     submit                          = SubmitField("Save GPU")
+
+    def validate_id(self, id):
+        gpuData = Gpu.get_by_id(id.data.upper().strip())
+
+        #VALIDATION CHECKING IF THE GPU NAME IS BEING REPEATED
+        #VALIDATION CREATED FOR ADD/EDIT GPU
+        if gpuData:
+            if self.id_hidden.data.upper().strip() == id.data.upper().strip():
+                update_error = False
+            else:
+                update_error = True               
+        else:
+            update_error = False        
+
+        if update_error:
+            raise ValidationError("GPU already exists in the system!")

@@ -58,6 +58,7 @@ input[type=date] {
     width: 100%;
     height: 57px;
     font-size: 18px;
+    text-transform:uppercase;
     
     outline: 0;
     border: 0;
@@ -92,4 +93,10 @@ input[type=submit]:hover, focus {
 label {
     font-size: 18px;
     margin-right: 20px;
+}
+
+td a, td a:hover, td a:focus, td a:active  { 
+    display: block; 
+    text-decoration: none;
+    color: inherit;
 }
