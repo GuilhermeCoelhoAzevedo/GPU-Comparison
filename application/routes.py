@@ -89,6 +89,7 @@ def details(id):
     with client.context():   
         gpuData = Gpu.get_by_id(id)
 
+        #CHECK IF THERE IS A GPU WITH THIS URL
         if not gpuData:
             return redirect(url_for('index'))
 
@@ -106,4 +107,33 @@ def details(id):
             form.textureCompressionETC2.data            = gpuData.textureCompressionETC2
             form.vertexPipelineStoresAndAtomics.data    = gpuData.vertexPipelineStoresAndAtomics
 
-    return render_template('details.html', gpuData=gpuData, form=form)
+        #UPDATE GPU DATA
+        if form.validate_on_submit():
+            gpuData.key.delete()
+
+            id                              = form.id.data.upper().strip()
+            manufracturer                   = form.manufracturer.data.upper().strip()
+            date_issued                     = form.date_issued.data
+            geometryShader                  = form.geometryShader.data
+            tessellationShader              = form.tessellationShader.data
+            shaderInt16                     = form.shaderInt16.data
+            sparseBinding                   = form.sparseBinding.data
+            textureCompressionETC2          = form.textureCompressionETC2.data
+            vertexPipelineStoresAndAtomics  = form.vertexPipelineStoresAndAtomics.data
+
+            gpu = Gpu(id=id, 
+                manufracturer=manufracturer,
+                date_issued=date_issued,
+                geometryShader=geometryShader,
+                tessellationShader=tessellationShader,
+                shaderInt16=shaderInt16,
+                sparseBinding=sparseBinding,
+                textureCompressionETC2=textureCompressionETC2,
+                vertexPipelineStoresAndAtomics=vertexPipelineStoresAndAtomics
+            )
+                    
+            gpu.put()
+
+            return redirect(url_for('index'))
+
+        return render_template('details.html', gpuData=gpuData, form=form)

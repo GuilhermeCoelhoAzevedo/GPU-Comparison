@@ -100,3 +100,7 @@ td a, td a:hover, td a:focus, td a:active  {
     text-decoration: none;
     color: inherit;
 }
+
+#id-hidden {
+    display: none;
+}

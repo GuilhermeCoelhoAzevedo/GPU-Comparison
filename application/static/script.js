@@ -3,7 +3,7 @@ if(document.getElementById('sign-out')) {
         // ask firebase to sign out the user
         firebase.auth().signOut();
     };
-}
+};
 
 var uiConfig = {
     signInSuccessUrl: '/login',
@@ -32,3 +32,9 @@ firebase.auth().onAuthStateChanged(function(user) {
         alert('Unable to log in: ' + error);
     }
 );
+
+if(document.getElementById('edit')) {
+    document.getElementById('edit').onclick = function() {
+        $("#FormEdit").prop('disabled', false);
+    };
+};

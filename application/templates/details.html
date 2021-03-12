@@ -3,9 +3,23 @@
 {% block content %}
 <div class="container">
     <form name="gpu" action="" method="post" novalidate>
+        {% if session['email'] %}
+        <a class="btn btn-primary" id="edit">Edit</a><br><br>
+        {% endif %}
+        
         <fieldset class="form-group" id="FormEdit" disabled>
             <legend>GPU Information</legend>
             {{ form.hidden_tag() }}
+
+            <div id="id-hidden">
+                <p>
+                    {{ form.id_hidden.label }}</br>
+                    {{ form.id_hidden }}
+                    {% for error in form.id_hidden.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                </p>
+            </div>
 
             <p>
                 {{ form.id.label }}</br>
