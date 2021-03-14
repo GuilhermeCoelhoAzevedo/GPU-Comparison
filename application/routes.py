@@ -1,5 +1,5 @@
 from application import app, client
-from flask import Flask, render_template, request, session, url_for, redirect, flash
+from flask import Flask, render_template, request, session, url_for, redirect, flash, json, jsonify
 from application.models import Gpu
 from application.forms import gpuForm
 
@@ -9,8 +9,44 @@ from google.auth.transport import requests
 firebase_request_adapter = requests.Request()
 
 @app.route("/")
-@app.route("/index")
+@app.route("/index", methods=['GET', 'POST'])
 def index():
+    #AJAX FOR GPU FILTERS
+    if request.method == 'POST':
+        if request.is_json:
+            filters = request.get_json(force=True)
+
+            with client.context():
+                gpu_list = []
+                gpu_dict = {}
+                gpu = Gpu.query().order()
+
+                if filters["geometryShader"]:
+                    gpu = gpu.filter(Gpu.geometryShader==filters["geometryShader"])
+
+                if filters["tessellationShader"]:
+                    gpu = gpu.filter(Gpu.tessellationShader==filters["tessellationShader"])
+
+                if filters["shaderInt16"]:
+                    gpu = gpu.filter(Gpu.shaderInt16==filters["shaderInt16"])
+
+                if filters["sparseBinding"]:
+                    gpu = gpu.filter(Gpu.sparseBinding==filters["sparseBinding"])
+
+                if filters["textureCompressionETC2"]:
+                    gpu = gpu.filter(Gpu.textureCompressionETC2==filters["textureCompressionETC2"])
+
+                if filters["vertexPipelineStoresAndAtomics"]:
+                    gpu = gpu.filter(Gpu.vertexPipelineStoresAndAtomics==filters["vertexPipelineStoresAndAtomics"])
+
+
+                for u in gpu:
+                    gpu_list.append(u.key.id())
+                    
+                results = json.dumps(gpu_list)
+
+                return results
+
     with client.context():
         gpu = Gpu.query().order()
         return render_template('index.html', index=True, gpuData=gpu)
@@ -80,6 +116,8 @@ def gpu():
                     
             gpu.put()
 
+            flash(f"{id}, was successfully included!", "success")
+            
             return redirect(url_for('index'))
 
     return render_template('gpu.html', form=form)
@@ -133,6 +171,8 @@ def details(id):
             )
                     
             gpu.put()
+
+            flash(f"{id}, was successfully updated!", "success")
 
             return redirect(url_for('index'))
 

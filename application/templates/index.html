@@ -1,11 +1,32 @@
 {% extends "layout.html" %}
 
 {% block content %}
-{% if session['email'] %}
-<div>
+<div id="gpu_filters">
+    <h3>Filters</h3>
+    <input id="geometryShader" name="geometryShader" type="checkbox" onclick="filter_gpu()">
+    <label for="geometryShader">GeometryShader</label>
+
+    <input id="tessellationShader" name="tessellationShader" type="checkbox" onclick="filter_gpu()">
+    <label for="tessellationShader">tessellationShader</label>
+    
+    <input id="shaderInt16" name="shaderInt16" type="checkbox" onclick="filter_gpu()">
+    <label for="shaderInt16">ShaderInt16</label>
+
+    <input id="sparseBinding" name="sparseBinding" type="checkbox" onclick="filter_gpu()">
+    <label for="sparseBinding">SparseBinding</label>
+    
+    {% if session['email'] %}
     <a class="btn btn-primary" href="{{ url_for('gpu') }}">Add new GPU</a>
+    {% endif %}
+
+    <p>
+        <input id="textureCompressionETC2" name="textureCompressionETC2" type="checkbox" onclick="filter_gpu()">
+        <label for="textureCompressionETC2">TextureCompressionETC2</label>
+
+        <input id="vertexPipelineStoresAndAtomics" name="vertexPipelineStoresAndAtomics" type="checkbox" onclick="filter_gpu()">
+        <label for="vertexPipelineStoresAndAtomics">VertexPipelineStoresAndAtomics</label>
+    </p>
 </div>
-{% endif %}
 
 <div>
     <table class="table table-hover">
@@ -15,11 +36,13 @@
             </tr>
         </thead>
         
+        <tbody id="gpu_tbody">
         {% for data in gpuData %}
         <tr>
             <td><a href="{{ url_for('details', id=data.key.id()) }}">{{ data.key.id() }}</a></td>
         </tr>
         {% endfor %}
+        </tbody>
     </table>
 </div>
 {% endblock %}
