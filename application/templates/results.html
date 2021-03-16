@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="table_compare">
+    <table>
+        <tr>
+            <th style="width:50%">Specifications</th>
+            <th>{{ gpu1.key.id() }}</th>
+            <th>{{ gpu2.key.id() }}</th>
+        </tr>
+        <tr>
+            <td>Manufracturer</td>
+            <td>{{ gpu1.manufracturer }}</i></td>
+            <td>{{ gpu2.manufracturer }}</i></td>
+        </tr>
+        <tr>
+            <td>Date Issued</td>
+            <td>{{ gpu1.date_issued.strftime('%d/%m/%Y') }}</i></td>
+            <td>{{ gpu2.date_issued.strftime('%d/%m/%Y') }}</i></td>
+        </tr>
+        <tr>
+            <td>geometryShader</td>
+            {% if gpu1.geometryShader %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+
+            {% if gpu2.geometryShader %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+        </tr>
+        <tr>
+            <td>tessellationShader</td>
+            {% if gpu1.tessellationShader %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+
+            {% if gpu2.tessellationShader %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+        </tr>
+        <tr>
+            <td>shaderInt16</td>
+            {% if gpu1.shaderInt16 %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+
+            {% if gpu2.shaderInt16 %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+        </tr>
+        <tr>
+            <td>sparseBinding</td>
+            {% if gpu1.sparseBinding %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+
+            {% if gpu2.sparseBinding %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+        </tr>
+        <tr>
+            <td>textureCompressionETC2</td>
+            {% if gpu1.textureCompressionETC2 %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+
+            {% if gpu2.textureCompressionETC2 %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+        </tr>
+        <tr>
+            <td>vertexPipelineStoresAndAtomics</td>
+            {% if gpu1.vertexPipelineStoresAndAtomics %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+
+            {% if gpu2.vertexPipelineStoresAndAtomics %}
+            <td><i class="fa fa-check"></i></td>
+            {% else %}
+            <td><i class="fa fa-remove"></i></td>
+            {% endif %}
+        </tr>
+    </table>
+</div>
+{% endblock %}

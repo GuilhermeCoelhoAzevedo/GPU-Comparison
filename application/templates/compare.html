@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="searchInput">
+        <input type="text" id="searchInput" onfocusin="search_click('','', 'ul_search2')" onkeyup="search_gpu('searchInput', 'ul_search')" placeholder="Search for GPU..">
+    </div>
+
+    <div class="resultSearch">
+        <ul id="ul_search">
+
+        </ul>
+    </div>
+
+    <div class="searchInput">
+        <input type="text" id="searchInput2" onfocusin="search_click('','', 'ul_search')" onkeyup="search_gpu('searchInput2', 'ul_search2')" placeholder="Search for GPU..">
+    </div>    
+
+    <div class="resultSearch">
+        <ul id="ul_search2">
+
+        </ul>
+    </div>
+
+    <div>
+        <a class="btn btn-primary" id="compare_gpu">Compare GPU</a>
+    </div>
+{% endblock %}

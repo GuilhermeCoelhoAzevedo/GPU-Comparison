@@ -6,25 +6,25 @@
     <input id="geometryShader" name="geometryShader" type="checkbox" onclick="filter_gpu()">
     <label for="geometryShader">GeometryShader</label>
 
+    <input id="textureCompressionETC2" name="textureCompressionETC2" type="checkbox" onclick="filter_gpu()">
+    <label for="textureCompressionETC2">TextureCompressionETC2</label>
+
     <input id="tessellationShader" name="tessellationShader" type="checkbox" onclick="filter_gpu()">
     <label for="tessellationShader">tessellationShader</label>
-    
-    <input id="shaderInt16" name="shaderInt16" type="checkbox" onclick="filter_gpu()">
-    <label for="shaderInt16">ShaderInt16</label>
-
-    <input id="sparseBinding" name="sparseBinding" type="checkbox" onclick="filter_gpu()">
-    <label for="sparseBinding">SparseBinding</label>
     
     {% if session['email'] %}
     <a class="btn btn-primary" href="{{ url_for('gpu') }}">Add new GPU</a>
     {% endif %}
 
     <p>
-        <input id="textureCompressionETC2" name="textureCompressionETC2" type="checkbox" onclick="filter_gpu()">
-        <label for="textureCompressionETC2">TextureCompressionETC2</label>
+        <input id="sparseBinding" name="sparseBinding" type="checkbox" onclick="filter_gpu()">
+        <label for="sparseBinding">SparseBinding</label>
 
         <input id="vertexPipelineStoresAndAtomics" name="vertexPipelineStoresAndAtomics" type="checkbox" onclick="filter_gpu()">
         <label for="vertexPipelineStoresAndAtomics">VertexPipelineStoresAndAtomics</label>
+
+        <input id="shaderInt16" name="shaderInt16" type="checkbox" onclick="filter_gpu()">
+        <label for="shaderInt16">ShaderInt16</label>
     </p>
 </div>
 

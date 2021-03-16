@@ -6,7 +6,8 @@
         
         <ul class="nav navbar-nav">
             <li class="{% if index %}active{% endif %}"><a href="{{ url_for('index') }}">Home</a></li>
-        </ul>
+            <li class="{% if compare %}active{% endif %}"><a href="{{ url_for('compare') }}">Compare</a></li>
+        </ul>                            
         
         {% if not session['email'] %}
         <ul class="nav navbar-nav navbar-right">

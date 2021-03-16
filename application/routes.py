@@ -18,7 +18,6 @@ def index():
 
             with client.context():
                 gpu_list = []
-                gpu_dict = {}
                 gpu = Gpu.query().order()
 
                 if filters["geometryShader"]:
@@ -177,3 +176,40 @@ def details(id):
             return redirect(url_for('index'))
 
         return render_template('details.html', gpuData=gpuData, form=form)
+
+@app.route("/compare", methods=['GET', 'POST'])
+def compare():
+    #AJAX FOR GPU LIST
+    if request.method == 'POST':
+        if request.is_json:
+            with client.context():
+                gpu = Gpu.query().order()
+                gpu_list = []
+
+                for u in gpu:
+                    gpu_list.append(u.key.id())
+                    
+                results = json.dumps(gpu_list)
+
+                return results
+
+    return render_template('compare.html', compare=True)
+
+@app.route("/results/<id>")
+def results(id):
+    vsPosition = id.find('vs')
+
+    if not vsPosition:
+        return redirect(url_for('index'))
+        
+    key1 = id[0:vsPosition]
+    key2 = id[vsPosition+2:]
+    
+    with client.context(): 
+        gpu1 = Gpu.get_by_id(key1)
+        gpu2 = Gpu.get_by_id(key2)
+
+        if not gpu1 or not gpu2:
+            return redirect(url_for('index'))
+
+        return render_template('results.html', gpu1=gpu1, gpu2=gpu2)
