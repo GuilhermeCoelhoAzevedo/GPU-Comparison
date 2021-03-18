@@ -1,3 +1,27 @@
+/***********************************************************************************/
+/********************************General functions**********************************/
+/***********************************************************************************/
+if(document.getElementById('edit')) {
+    document.getElementById('edit').onclick = function() {
+        $("#FormEdit").prop('disabled', false);
+        document.getElementById('edit').style.visibility = "hidden";
+        document.getElementById('id').focus();
+    };
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    if(document.getElementById("error-message")) {
+        document.getElementById('edit').style.visibility = "hidden";
+        $("#FormEdit").prop('disabled', false);
+    }
+});
+
+setTimeout(function() {
+    $('#flashMessage').fadeOut('fast');
+}, 2000); 
+/***********************************************************************************/
+/********************************Firebase functions*********************************/
+/***********************************************************************************/
 if(document.getElementById('sign-out')) {
     document.getElementById('sign-out').onclick = function() {
         // ask firebase to sign out the user
@@ -32,15 +56,9 @@ firebase.auth().onAuthStateChanged(function(user) {
     }
 );
 
-if(document.getElementById('edit')) {
-    document.getElementById('edit').onclick = function() {
-        $("#FormEdit").prop('disabled', false);
-    };
-};
-
-setTimeout(function() {
-    $('#flashMessage').fadeOut('fast');
-}, 2000); 
+/***********************************************************************************/
+/********************************Index.html functions*******************************/
+/***********************************************************************************/
 
 function get_filters() {
     //CHECK FILTERS OF INDEX.HTML
@@ -88,6 +106,7 @@ function filter_gpu() {
 
                 var row = document.createElement("tr");
                 var cell = document.createElement("td");
+                cell.setAttribute('colspan', '2');
                 
                 cell.appendChild(createLink);
                 row.appendChild(cell);
@@ -102,6 +121,10 @@ function filter_gpu() {
         }
     });
 }
+
+/***********************************************************************************/
+/********************************Compare.html functions*****************************/
+/***********************************************************************************/
 
 var gpuData;
 
@@ -155,8 +178,8 @@ function search_click(idSearch, gpu, idUL){
     }
 }
 
-if(document.getElementById('compare_gpu')) {
-    document.getElementById('compare_gpu').onclick = function() {
+if(document.getElementById('compare-gpu')) {
+    document.getElementById('compare-gpu').onclick = function() {
         var value1 = document.getElementById('searchInput').value
         var value2 = document.getElementById('searchInput2').value
         
@@ -174,6 +197,6 @@ if(document.getElementById('compare_gpu')) {
             return false;
         }
 
-        document.getElementById('compare_gpu').setAttribute("href", "/results/" + value1 + 'vs' + value2)
+        document.getElementById('compare-gpu').setAttribute("href", "/results/" + value1 + 'vs' + value2)
     };
 };

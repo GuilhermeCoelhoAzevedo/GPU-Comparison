@@ -1,34 +1,18 @@
-.nav-scroller {
-    position: relative;
-    z-index: 2;
-    height: 2.75rem;
-    overflow-y: hidden;
+/******************************************************************************/
+/***************************** GENERAL RULES **********************************/
+/******************************************************************************/
+:root {
+    --gray: #53585D;
 }
-  
-.nav-scroller .nav {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-wrap: nowrap;
-    flex-wrap: nowrap;
-    padding-bottom: 1rem;
-    margin-top: -1px;
-    overflow-x: auto;
-    text-align: center;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-}  
 
-.nav-scroller .nav-link {
-    padding-top: .75rem;
-    padding-bottom: .75rem;
-    font-size: .875rem;
+#flashMessage {
+    margin-top: -20px;
 }
 
 .btn-primary {
     color: white;
-    background: black;
-    border-color: black;
+    background: var(--gray);
+    border-color: var(--gray);
     float:right;
     box-sizing: border-box;
     cursor: pointer;
@@ -45,15 +29,54 @@
 
 .btn-primary:hover, focus {
     opacity: .5;
-    background-color: black;
-    border-color: black;
+    background-color: var(--gray);
+    border-color: var(--gray);
 }
 
+label {
+    font-size: 18px;
+    margin-right: 20px;
+    font-weight: normal;
+}
+
+th{
+    font-size: 18px;
+}
+
+td a, td a:hover, td a:focus, td a:active  { 
+    display: block; 
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+}
+
+/* Responsive ============================== */
+@media (min-width: 800px) {
+    html{
+        font-size: 87.5%;
+    }
+
+    #gpu-filters {
+        display: grid;
+        grid-template-columns: 175px 310px 1fr;
+        /*gap: 2rem;*/
+    }
+
+    #gpu-specifications {
+        display: grid;
+        grid-template-columns: 185px 330px 1fr;
+        /*gap: 2rem;*/
+    }
+}
+
+/******************************************************************************/
+/***************************** FORMS RULES ************************************/
+/******************************************************************************/
 .form-group input[type=text],
 .form-group input[type=submit],
 .form-group input[type=date] {
-    background: #53585D;
-    color: #F5F5F5;
+    background: var(--gray);
+    color: white;
     display: block;
     width: 100%;
     height: 57px;
@@ -63,10 +86,9 @@
     outline: 0;
     border: 0;
     border-top: 4px solid transparent;
-    border-bottom: 4px solid #53585D;
+    border-bottom: 4px solid var(--gray);
     
     padding: 16px 16px;
-    margin-bottom: 45px;
     
     resize: none;
     border-radius: 4px;
@@ -78,7 +100,11 @@
 }
 
 .form-group input[type=checkbox] {
-    margin-bottom: 45px;
+    margin-top: 10px;
+}
+
+.form-group input[type=submit] {
+    margin-top: 10px;
 }
 
 .form-group input[type=text]:focus,
@@ -90,21 +116,45 @@
     opacity: .5;
 }
 
-label {
-    font-size: 18px;
-    margin-right: 20px;
+.form-group label {
+    font-weight: bold;
 }
 
-td a, td a:hover, td a:focus, td a:active  { 
-    display: block; 
-    text-decoration: none;
-    color: inherit;
+.error-message {
+    color: red;
+    font-weight: bold;
+}
+
+.gpu-field-div {
+    margin-bottom: 20px;
 }
 
 #id-hidden {
     display: none;
 }
 
+#edit-hidden {
+    display: none;
+}
+
+#compare-gpu {
+    display: block;
+    width: 100%;
+    height: 57px;
+    font-size: 18px;
+    outline: 0;
+    border: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    padding: 16px 16px;
+    resize: none;
+    border-radius: 4px;
+    transition: border-color .3s;
+}
+
+/******************************************************************************/
+/***************************** COMPARE.HTML RULES *****************************/
+/******************************************************************************/
 .searchInput input {
     background-image: url('search-icon.png');
     background-position: 10px 12px; 
@@ -139,6 +189,10 @@ td a, td a:hover, td a:focus, td a:active  {
 .resultSearch ul li a:hover:not(.header) {
     background-color: #eee; 
 }
+
+/******************************************************************************/
+/***************************** RESULTS.HTML RULES *****************************/
+/******************************************************************************/
 
 /* Style the table */
 .table_compare table {

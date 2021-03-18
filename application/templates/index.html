@@ -1,45 +1,53 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div id="gpu_filters">
-    <h3>Filters</h3>
-    <input id="geometryShader" name="geometryShader" type="checkbox" onclick="filter_gpu()">
-    <label for="geometryShader">GeometryShader</label>
+<h4>Filters</h4>
+<section id="gpu-filters">
+    <div>
+        <input id="geometryShader" name="geometryShader" type="checkbox" onclick="filter_gpu()">
+        <label for="geometryShader">GeometryShader</label>
 
-    <input id="textureCompressionETC2" name="textureCompressionETC2" type="checkbox" onclick="filter_gpu()">
-    <label for="textureCompressionETC2">TextureCompressionETC2</label>
+        <p>
+            <input id="sparseBinding" name="sparseBinding" type="checkbox" onclick="filter_gpu()">
+            <label for="sparseBinding">SparseBinding</label>
+        </p>
+    </div>
 
-    <input id="tessellationShader" name="tessellationShader" type="checkbox" onclick="filter_gpu()">
-    <label for="tessellationShader">tessellationShader</label>
-    
-    {% if session['email'] %}
-    <a class="btn btn-primary" href="{{ url_for('gpu') }}">Add new GPU</a>
-    {% endif %}
+    <div>
+        <input id="textureCompressionETC2" name="textureCompressionETC2" type="checkbox" onclick="filter_gpu()">
+        <label for="textureCompressionETC2">TextureCompressionETC2</label>
 
-    <p>
-        <input id="sparseBinding" name="sparseBinding" type="checkbox" onclick="filter_gpu()">
-        <label for="sparseBinding">SparseBinding</label>
+        <p>
+            <input id="vertexPipelineStoresAndAtomics" name="vertexPipelineStoresAndAtomics" type="checkbox" onclick="filter_gpu()">
+            <label for="vertexPipelineStoresAndAtomics">VertexPipelineStoresAndAtomics</label>
+        </p>
+    </div>
 
-        <input id="vertexPipelineStoresAndAtomics" name="vertexPipelineStoresAndAtomics" type="checkbox" onclick="filter_gpu()">
-        <label for="vertexPipelineStoresAndAtomics">VertexPipelineStoresAndAtomics</label>
+    <div>
+        <input id="tessellationShader" name="tessellationShader" type="checkbox" onclick="filter_gpu()">
+        <label for="tessellationShader">tessellationShader</label>
 
-        <input id="shaderInt16" name="shaderInt16" type="checkbox" onclick="filter_gpu()">
-        <label for="shaderInt16">ShaderInt16</label>
-    </p>
-</div>
-
+        <p>
+            <input id="shaderInt16" name="shaderInt16" type="checkbox" onclick="filter_gpu()">
+            <label for="shaderInt16">ShaderInt16</label>
+        </p>
+    </div>
+</section>
 <div>
     <table class="table table-hover">
         <thead>
             <tr>
                 <th scope="col">Name</th>
+                {% if session['email'] %}
+                <th scope="col"><a class="btn btn-primary" href="{{ url_for('gpu') }}">Add new GPU</a></th>
+                {% endif %}
             </tr>
         </thead>
         
         <tbody id="gpu_tbody">
         {% for data in gpuData %}
         <tr>
-            <td><a href="{{ url_for('details', id=data.key.id()) }}">{{ data.key.id() }}</a></td>
+            <td colspan="2"><a href="{{ url_for('details', id=data.key.id()) }}">{{ data.key.id() }}</a></td>
         </tr>
         {% endfor %}
         </tbody>

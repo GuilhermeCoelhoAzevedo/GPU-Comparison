@@ -7,73 +7,87 @@
             <legend>New GPU</legend>
             {{ form.hidden_tag() }}
 
-            <p>
-                {{ form.id.label }}</br>
-                {{ form.id }}
-                {% for error in form.id.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-            </p>
-
-            <p>
-                {{ form.manufracturer.label }}</br>
-                {{ form.manufracturer }}
-                {% for error in form.manufracturer.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-            </p>
-
-            <p>
-                {{ form.date_issued.label }}</br>
-                {{ form.date_issued }}
-                {% for error in form.date_issued.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-            </p>
-
-            <p>
-                {{ form.geometryShader }}
-                {{ form.geometryShader.label }}
-                {% for error in form.geometryShader.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-
+            <div class="gpu-field-div">
+                <p>
+                    {{ form.id.label }}</br>
+                    {{ form.id }}
+                    {% for error in form.id.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                </p>
+            </div>
             
-                {{ form.tessellationShader }}
-                {{ form.tessellationShader.label }}
-                {% for error in form.tessellationShader.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
+            <div class="gpu-field-div">
+                <p>
+                    {{ form.manufracturer.label }}</br>
+                    {{ form.manufracturer }}
+                    {% for error in form.manufracturer.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                </p>
+            </div>
+
+            <div class="gpu-field-div">
+                <p>
+                    {{ form.date_issued.label }}</br>
+                    {{ form.date_issued }}
+                    {% for error in form.date_issued.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                </p>
+            </div>
+            <label for="gpu-specifications">Specifications</label></br>
+            <section id="gpu-specifications">
                 
+                <div>
+                    {{ form.geometryShader }}
+                    {{ form.geometryShader.label }}
+                    {% for error in form.geometryShader.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                    
+                    <p>
+                        {{ form.sparseBinding }}
+                        {{ form.sparseBinding.label }}
+                        {% for error in form.sparseBinding.errors %}
+                        <span class="error-message">{{ error }}</span> 
+                        {% endfor %}
+                    </p>
+                </div>
 
-                {{ form.shaderInt16 }}
-                {{ form.shaderInt16.label }}
-                {% for error in form.shaderInt16.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-            </p>
+                <div>
+                    {{ form.textureCompressionETC2 }}
+                    {{ form.textureCompressionETC2.label }}
+                    {% for error in form.textureCompressionETC2.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                    
+                    <p>
+                        {{ form.vertexPipelineStoresAndAtomics }}
+                        {{ form.vertexPipelineStoresAndAtomics.label }}
+                        {% for error in form.vertexPipelineStoresAndAtomics.errors %}
+                        <span class="error-message">{{ error }}</span> 
+                        {% endfor %}                    
+                    </p>
+                </div>
 
-            <p>
-                {{ form.sparseBinding }}
-                {{ form.sparseBinding.label }}
-                {% for error in form.sparseBinding.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-                
-
-                {{ form.textureCompressionETC2 }}
-                {{ form.textureCompressionETC2.label }}
-                {% for error in form.textureCompressionETC2.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-
-                {{ form.vertexPipelineStoresAndAtomics }}
-                {{ form.vertexPipelineStoresAndAtomics.label }}
-                {% for error in form.vertexPipelineStoresAndAtomics.errors %}
-                <span class="error-message">{{ error }}</span> 
-                {% endfor %}
-            </p>
-
+                <div>
+                    {{ form.tessellationShader }}
+                    {{ form.tessellationShader.label }}
+                    {% for error in form.tessellationShader.errors %}
+                    <span class="error-message">{{ error }}</span> 
+                    {% endfor %}
+                    
+                    <P>
+                        {{ form.shaderInt16 }}
+                        {{ form.shaderInt16.label }}
+                        {% for error in form.shaderInt16.errors %}
+                        <span class="error-message">{{ error }}</span> 
+                        {% endfor %}
+                    </p>
+                </div>
+            </section>
+            
             <p>
                 {{ form.submit() }}
             </p>

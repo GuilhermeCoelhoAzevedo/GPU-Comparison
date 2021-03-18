@@ -1,14 +1,14 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, BooleanField
 from wtforms.fields.html5 import DateField
-from wtforms.validators import DataRequired, ValidationError
+from wtforms.validators import DataRequired, ValidationError, Length
 
 from application.models import Gpu
 
 class gpuForm(FlaskForm):
-    id                              = StringField("Name", validators=[DataRequired()])
+    id                              = StringField("Name", validators=[DataRequired(), Length(max=50)])
     id_hidden                       = StringField("Name")
-    manufracturer                   = StringField("Manufracturer", validators=[DataRequired()])
+    manufracturer                   = StringField("Manufracturer", validators=[DataRequired(), Length(max=30)])
     date_issued                     = DateField("Date issued", format='%Y-%m-%d')
     geometryShader                  = BooleanField("GeometryShader")
     tessellationShader              = BooleanField("tessellationShader")
@@ -32,4 +32,4 @@ class gpuForm(FlaskForm):
             update_error = False        
 
         if update_error:
-            raise ValidationError("GPU already exists in the system!")
+            raise ValidationError("GPU name already exists in the system!")
