@@ -1,24 +1,10 @@
 /***********************************************************************************/
 /********************************General functions**********************************/
 /***********************************************************************************/
-if(document.getElementById('edit')) {
-    document.getElementById('edit').onclick = function() {
-        $("#FormEdit").prop('disabled', false);
-        document.getElementById('edit').style.visibility = "hidden";
-        document.getElementById('id').focus();
-    };
-};
-
-document.addEventListener("DOMContentLoaded", function() {
-    if(document.getElementById("error-message")) {
-        document.getElementById('edit').style.visibility = "hidden";
-        $("#FormEdit").prop('disabled', false);
-    }
-});
-
 setTimeout(function() {
     $('#flashMessage').fadeOut('fast');
 }, 2000); 
+
 /***********************************************************************************/
 /********************************Firebase functions*********************************/
 /***********************************************************************************/
@@ -59,7 +45,6 @@ firebase.auth().onAuthStateChanged(function(user) {
 /***********************************************************************************/
 /********************************Index.html functions*******************************/
 /***********************************************************************************/
-
 function get_filters() {
     //CHECK FILTERS OF INDEX.HTML
     let geometryShader                  = document.getElementById('geometryShader').checked;
@@ -125,7 +110,6 @@ function filter_gpu() {
 /***********************************************************************************/
 /********************************Compare.html functions*****************************/
 /***********************************************************************************/
-
 var gpuData;
 
 function search_gpu(idSearch, idUL){

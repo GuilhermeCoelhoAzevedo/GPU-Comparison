@@ -1,7 +1,7 @@
 from google.cloud import ndb
 
 class Gpu(ndb.Model):
-    manufracturer                   = ndb.StringProperty()
+    manufacturer                    = ndb.StringProperty()
     date_issued                     = ndb.DateProperty()
     geometryShader                  = ndb.BooleanProperty()
     tessellationShader              = ndb.BooleanProperty()

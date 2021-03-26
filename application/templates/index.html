@@ -34,13 +34,14 @@
     </div>
 </section>
 <div>
+    {% if session['email'] %}
+    <a class="btn btn-primary" href="{{ url_for('gpu') }}">Add new GPU</a>
+    {% endif %}
+    
     <table class="table table-hover">
         <thead>
             <tr>
                 <th scope="col">Name</th>
-                {% if session['email'] %}
-                <th scope="col"><a class="btn btn-primary" href="{{ url_for('gpu') }}">Add new GPU</a></th>
-                {% endif %}
             </tr>
         </thead>
         
@@ -48,6 +49,9 @@
         {% for data in gpuData %}
         <tr>
             <td colspan="2"><a href="{{ url_for('details', id=data.key.id()) }}">{{ data.key.id() }}</a></td>
+            {% if session['email'] %}
+            <td scope="col" style="width: 10px;"><a class="btn btn-primary" href="{{ url_for('editGPU', id=data.key.id())}}">Edit</a></td>
+            {% endif %}
         </tr>
         {% endfor %}
         </tbody>

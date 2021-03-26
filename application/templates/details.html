@@ -1,111 +1,68 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="container">
-    <form name="gpu" action="" method="post" novalidate>
-        {% if session['email'] %}
-        <a class="btn btn-primary" id="edit">Edit</a><br><br>
-        {% endif %}
-        
-        <fieldset class="form-group" id="FormEdit" disabled>
-            <legend>GPU Details</legend>
-            {{ form.hidden_tag() }}
-
-            <div id="id-hidden">
-                <p>
-                    {{ form.id_hidden.label }}</br>
-                    {{ form.id_hidden }}
-                </p>
-            </div>
-
-            <div class="gpu-field-div">
-                <p>
-                    {{ form.id.label }}</br>
-                    {{ form.id }}
-                    {% for error in form.id.errors %}
-                    <span id="error-message" class="error-message">{{ error }}</span> 
-                    {% endfor %}
-                </p>
-            </div>
-
-            <div class="gpu-field-div">
-                <p>
-                    {{ form.manufracturer.label }}</br>
-                    {{ form.manufracturer }}
-                    {% for error in form.manufracturer.errors %}
-                    <span id="error-message" class="error-message">{{ error }}</span> 
-                    {% endfor %}
-                </p>
-            </div>
-
-            <div class="gpu-field-div">
-                <p>
-                    {{ form.date_issued.label }}</br>
-                    {{ form.date_issued }}
-                    {% for error in form.date_issued.errors %}
-                    <span id="error-message" class="error-message">{{ error }}</span> 
-                    {% endfor %}
-                </p>
-            </div>
-
-            <label for="gpu-specifications">Specifications</label></br>
-            <section id="gpu-specifications">
-                <div>
-                    {{ form.geometryShader }}
-                    {{ form.geometryShader.label }}
-                    {% for error in form.geometryShader.errors %}
-                    <span id="error-message" class="error-message">{{ error }}</span> 
-                    {% endfor %}
-                    
-                    <p>
-                        {{ form.sparseBinding }}
-                        {{ form.sparseBinding.label }}
-                        {% for error in form.sparseBinding.errors %}
-                        <span id="error-message" class="error-message">{{ error }}</span> 
-                        {% endfor %}
-                    </p>
-                </div>
-
-                <div>
-                    {{ form.textureCompressionETC2 }}
-                    {{ form.textureCompressionETC2.label }}
-                    {% for error in form.textureCompressionETC2.errors %}
-                    <span id="error-message" class="error-message">{{ error }}</span> 
-                    {% endfor %}
-                    
-                    <p>
-                        {{ form.vertexPipelineStoresAndAtomics }}
-                        {{ form.vertexPipelineStoresAndAtomics.label }}
-                        {% for error in form.vertexPipelineStoresAndAtomics.errors %}
-                        <span id="error-message" class="error-message">{{ error }}</span> 
-                        {% endfor %}
-                    </p>
-                </div>
-
-                <div>
-                    {{ form.tessellationShader }}
-                    {{ form.tessellationShader.label }}
-                    {% for error in form.tessellationShader.errors %}
-                    <span id="error-message" class="error-message">{{ error }}</span> 
-                    {% endfor %}
-                    
-                    <p>
-                        {{ form.shaderInt16 }}
-                        {{ form.shaderInt16.label }}
-                        {% for error in form.shaderInt16.errors %}
-                        <span id="error-message" class="error-message">{{ error }}</span> 
-                        {% endfor %}
-                    </p>
-                </div>
-            </section>
-            
-            {% if session['email'] %}
-            <p>
-                {{ form.submit() }}
-            </p>
-            {% endif %}
-
-        </fieldset>
-    </form>
-</div>
+    <div class="table_compare table-responsive">
+        <table>
+            <tr>
+                <th style="width:50%">Specifications</th>
+                <th>{{ gpuData.key.id() }}</th>
+            </tr>
+            <tr>
+                <td>Manufacturer</td>
+                <td>{{ gpuData.manufacturer }}</i></td>
+            </tr>
+            <tr>
+                <td>Date Issued</td>
+                <td>{{ gpuData.date_issued.strftime('%d/%m/%Y') }}</i></td>
+            </tr>
+            <tr>
+                <td>geometryShader</td>
+                {% if gpuData.geometryShader %}
+                <td><i class="fa fa-check"></i></td>
+                {% else %}
+                <td><i class="fa fa-remove"></i></td>
+                {% endif %}
+            </tr>
+            <tr>
+                <td>tessellationShader</td>
+                {% if gpuData.tessellationShader %}
+                <td><i class="fa fa-check"></i></td>
+                {% else %}
+                <td><i class="fa fa-remove"></i></td>
+                {% endif %}
+            </tr>
+            <tr>
+                <td>shaderInt16</td>
+                {% if gpuData.shaderInt16 %}
+                <td><i class="fa fa-check"></i></td>
+                {% else %}
+                <td><i class="fa fa-remove"></i></td>
+                {% endif %}
+            </tr>
+            <tr>
+                <td>sparseBinding</td>
+                {% if gpuData.sparseBinding %}
+                <td><i class="fa fa-check"></i></td>
+                {% else %}
+                <td><i class="fa fa-remove"></i></td>
+                {% endif %}
+            </tr>
+            <tr>
+                <td>textureCompressionETC2</td>
+                {% if gpuData.textureCompressionETC2 %}
+                <td><i class="fa fa-check"></i></td>
+                {% else %}
+                <td><i class="fa fa-remove"></i></td>
+                {% endif %}
+            </tr>
+            <tr>
+                <td>vertexPipelineStoresAndAtomics</td>
+                {% if gpuData.vertexPipelineStoresAndAtomics %}
+                <td><i class="fa fa-check"></i></td>
+                {% else %}
+                <td><i class="fa fa-remove"></i></td>
+                {% endif %}
+            </tr>
+        </table>
+    </div>
 {% endblock %}

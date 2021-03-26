@@ -93,7 +93,7 @@ def gpu():
     with client.context():
         if form.validate_on_submit():
             id                              = form.id.data.upper().strip()
-            manufracturer                   = form.manufracturer.data.upper().strip()
+            manufacturer                    = form.manufacturer.data.upper().strip()
             date_issued                     = form.date_issued.data
             geometryShader                  = form.geometryShader.data
             tessellationShader              = form.tessellationShader.data
@@ -103,7 +103,7 @@ def gpu():
             vertexPipelineStoresAndAtomics  = form.vertexPipelineStoresAndAtomics.data
 
             gpu = Gpu(id=id, 
-                    manufracturer=manufracturer,
+                    manufacturer=manufacturer,
                     date_issued=date_issued,
                     geometryShader=geometryShader,
                     tessellationShader=tessellationShader,
@@ -121,8 +121,8 @@ def gpu():
 
     return render_template('gpu.html', form=form)
 
-@app.route("/details/<id>", methods=['GET', 'POST'])
-def details(id):
+@app.route("/editGPU/<id>", methods=['GET', 'POST'])
+def editGPU(id):
     with client.context():   
         gpuData = Gpu.get_by_id(id)
 
@@ -135,7 +135,7 @@ def details(id):
         if request.method == 'GET':
             form.id.data                                = gpuData.key.id()
             form.id_hidden.data                         = gpuData.key.id()
-            form.manufracturer.data                     = gpuData.manufracturer
+            form.manufacturer.data                      = gpuData.manufacturer
             form.date_issued.data                       = gpuData.date_issued
             form.geometryShader.data                    = gpuData.geometryShader
             form.tessellationShader.data                = gpuData.tessellationShader
@@ -149,7 +149,7 @@ def details(id):
             gpuData.key.delete()
 
             id                              = form.id.data.upper().strip()
-            manufracturer                   = form.manufracturer.data.upper().strip()
+            manufacturer                    = form.manufacturer.data.upper().strip()
             date_issued                     = form.date_issued.data
             geometryShader                  = form.geometryShader.data
             tessellationShader              = form.tessellationShader.data
@@ -159,7 +159,7 @@ def details(id):
             vertexPipelineStoresAndAtomics  = form.vertexPipelineStoresAndAtomics.data
 
             gpu = Gpu(id=id, 
-                manufracturer=manufracturer,
+                manufacturer=manufacturer,
                 date_issued=date_issued,
                 geometryShader=geometryShader,
                 tessellationShader=tessellationShader,
@@ -175,7 +175,7 @@ def details(id):
 
             return redirect(url_for('index'))
 
-        return render_template('details.html', gpuData=gpuData, form=form)
+        return render_template('gpu.html', gpuData=gpuData, form=form)
 
 @app.route("/compare", methods=['GET', 'POST'])
 def compare():
@@ -213,3 +213,14 @@ def results(id):
             return redirect(url_for('index'))
 
         return render_template('results.html', gpu1=gpu1, gpu2=gpu2)
+
+@app.route("/details/<id>")
+def details(id):
+    with client.context():   
+        gpuData = Gpu.get_by_id(id)
+
+        #CHECK IF THERE IS A GPU WITH THIS URL
+        if not gpuData:
+            return redirect(url_for('index'))
+
+        return render_template('details.html', gpuData=gpuData)

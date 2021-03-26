@@ -7,6 +7,13 @@
             <legend>New GPU</legend>
             {{ form.hidden_tag() }}
 
+            <div id="id-hidden">
+                <p>
+                    {{ form.id_hidden.label }}</br>
+                    {{ form.id_hidden }}
+                </p>
+            </div>
+            
             <div class="gpu-field-div">
                 <p>
                     {{ form.id.label }}</br>
@@ -19,9 +26,9 @@
             
             <div class="gpu-field-div">
                 <p>
-                    {{ form.manufracturer.label }}</br>
-                    {{ form.manufracturer }}
-                    {% for error in form.manufracturer.errors %}
+                    {{ form.manufacturer.label }}</br>
+                    {{ form.manufacturer }}
+                    {% for error in form.manufacturer.errors %}
                     <span class="error-message">{{ error }}</span> 
                     {% endfor %}
                 </p>

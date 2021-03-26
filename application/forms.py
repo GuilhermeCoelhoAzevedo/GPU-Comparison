@@ -8,7 +8,7 @@ from application.models import Gpu
 class gpuForm(FlaskForm):
     id                              = StringField("Name", validators=[DataRequired(), Length(max=50)])
     id_hidden                       = StringField("Name")
-    manufracturer                   = StringField("Manufracturer", validators=[DataRequired(), Length(max=30)])
+    manufacturer                    = StringField("Manufacturer", validators=[DataRequired(), Length(max=30)])
     date_issued                     = DateField("Date issued", format='%Y-%m-%d')
     geometryShader                  = BooleanField("GeometryShader")
     tessellationShader              = BooleanField("tessellationShader")
