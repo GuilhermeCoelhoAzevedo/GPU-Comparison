@@ -48,9 +48,9 @@
         <tbody id="gpu_tbody">
         {% for data in gpuData %}
         <tr>
-            <td colspan="2"><a href="{{ url_for('details', id=data.key.id()) }}">{{ data.key.id() }}</a></td>
+            <td colspan="2"><a href="{{ url_for('details', id=data.key.name) }}">{{ data.key.name }}</a></td>
             {% if session['email'] %}
-            <td scope="col" style="width: 10px;"><a class="btn btn-primary" href="{{ url_for('editGPU', id=data.key.id())}}">Edit</a></td>
+            <td class="btn-edit"><a class="btn btn-primary" href="{{ url_for('editGPU', id=data.key.name)}}">Edit</a></td>
             {% endif %}
         </tr>
         {% endfor %}

@@ -3,7 +3,7 @@ from wtforms import StringField, SubmitField, BooleanField
 from wtforms.fields.html5 import DateField
 from wtforms.validators import DataRequired, ValidationError, Length
 
-from application.models import Gpu
+from application import client
 
 class gpuForm(FlaskForm):
     id                              = StringField("Name", validators=[DataRequired(), Length(max=50)])
@@ -18,8 +18,10 @@ class gpuForm(FlaskForm):
     vertexPipelineStoresAndAtomics  = BooleanField("VertexPipelineStoresAndAtomics")
     submit                          = SubmitField("Save GPU")
 
+
     def validate_id(self, id):
-        gpuData = Gpu.get_by_id(id.data.upper().strip())
+        entity_key  = client.key("Gpu", id.data.upper().strip())
+        gpuData     = client.get(entity_key)
 
         #VALIDATION CHECKING IF THE GPU NAME IS BEING REPEATED
         #VALIDATION CREATED FOR ADD/EDIT GPU

@@ -1,10 +1,10 @@
 from flask import Flask
 from config import Config
-from google.cloud import ndb
+from google.cloud import datastore
 
 app = Flask(__name__)
 app.config.from_object(Config)
 
-client = ndb.Client()
+client = datastore.Client()
 
 from application import routes

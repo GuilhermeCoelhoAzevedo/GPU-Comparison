@@ -33,6 +33,10 @@
     border-color: var(--gray);
 }
 
+.btn-edit {
+    width: 10px;
+}
+
 label {
     font-size: 18px;
     margin-right: 20px;

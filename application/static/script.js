@@ -45,6 +45,12 @@ firebase.auth().onAuthStateChanged(function(user) {
 /***********************************************************************************/
 /********************************Index.html functions*******************************/
 /***********************************************************************************/
+window.addEventListener("pageshow", () => {
+    if(document.getElementById('gpu-filters')){
+        filter_gpu();
+    }
+});
+
 function get_filters() {
     //CHECK FILTERS OF INDEX.HTML
     let geometryShader                  = document.getElementById('geometryShader').checked;
@@ -82,7 +88,8 @@ function filter_gpu() {
             var tblBody = document.createElement("tbody");
             tblBody.setAttribute("id", "gpu_tbody");
             $.each(result, function(i, item) {
-                const gpu_url = '/details/' + item;
+                //CREATING ROWS WITH THE SEARCH RESULTS
+                var gpu_url = '/details/' + item;
 
                 var createLink = document.createElement("a");
                 var createLinkText = document.createTextNode(item);
@@ -92,9 +99,26 @@ function filter_gpu() {
                 var row = document.createElement("tr");
                 var cell = document.createElement("td");
                 cell.setAttribute('colspan', '2');
-                
+
+                //CREATING EDIT BUTTON
+                gpu_edit = "/editGPU/" + item;
+                var createLinkEdit = document.createElement("a");
+                var createLinkTextEdit = document.createTextNode("Edit");
+                createLinkEdit.setAttribute('class', 'btn btn-primary');
+                createLinkEdit.setAttribute('href', gpu_edit);
+                createLinkEdit.appendChild(createLinkTextEdit);
+
+                var cellEdit = document.createElement("td");
+                cellEdit.setAttribute('class', 'btn-edit');
+
                 cell.appendChild(createLink);
+                
+                if(document.cookie != "token="){
+                    cellEdit.appendChild(createLinkEdit);
+                }
+
                 row.appendChild(cell);
+                row.appendChild(cellEdit);
                 tblBody.appendChild(row);
             });
     
