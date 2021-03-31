@@ -61,9 +61,7 @@ def login():
     if id_token:
         try:
             claims = google.oauth2.id_token.verify_firebase_token(id_token, firebase_request_adapter)
-            
-            #CONTROL USER SESSION
-            session['name']     = claims['name']
+
             session['email']    = claims['email']
 
             flash(f"{claims['email']}, you are successfully logged in!", "success")
@@ -78,7 +76,6 @@ def login():
 
 @app.route("/logout")
 def logout():
-    session.pop('name', None)
     session.pop('email', None)
 
     return redirect(url_for('login'))
