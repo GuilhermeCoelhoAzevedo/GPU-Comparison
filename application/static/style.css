@@ -11,7 +11,7 @@
 
 .btn-primary {
     color: white;
-    background: var(--gray);
+    background-color: var(--gray);
     border-color: var(--gray);
     float:right;
     box-sizing: border-box;
@@ -27,7 +27,8 @@
     transition: opacity .3s;   
 }
 
-.btn-primary:hover, focus {
+.btn-primary:hover, 
+.btn-primary:focus {
     opacity: .5;
     background-color: var(--gray);
     border-color: var(--gray);
@@ -116,7 +117,8 @@ td a, td a:hover, td a:focus, td a:active  {
     border-bottom-color: black
 }
 
-.form-group input[type=submit]:hover, focus {
+.form-group input[type=submit]:hover, 
+.form-group input[type=submit]:focus {
     opacity: .5;
 }
 
