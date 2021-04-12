@@ -123,6 +123,10 @@ svg {
     text-transform:uppercase;
 }
 
+.form-group input[type=submit] {
+    margin-top: 20px;
+}
+
 .form-group input[type=text]:focus,
 .form-group input[type=date]:focus {
     border-bottom-color: black
@@ -204,6 +208,18 @@ svg {
 .table_compare th, td {
     text-align: center;
     padding: 16px;
+}
+
+th.spec{
+    width: 20%;
+}
+
+th.gpu1{
+    width: 30%;
+}
+
+th.gpu2{
+    width: 30%;
 }
 
 .table_compare th:first-child, td:first-child {

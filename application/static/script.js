@@ -49,6 +49,11 @@ window.addEventListener("pageshow", () => {
     if(document.getElementById('gpu-filters')){
         filter_gpu();
     }
+
+    if(document.getElementById('compare-gpu')){
+        document.getElementById('searchInput').value = ""
+        document.getElementById('searchInput2').value = ""
+    }
 });
 
 function get_filters() {
@@ -203,7 +208,11 @@ function search_click(idSearch, gpu, idUL){
 function compare_gpu(){
     var value1 = document.getElementById('searchInput').value
     var value2 = document.getElementById('searchInput2').value
-    
+
+    if(!gpuData){
+        return false;
+    }
+
     //CHECK IF FIRST GPU IS VALID
     if (Object.values(gpuData).indexOf(value1) == -1) {
         alert("Select a valid GPU!");
