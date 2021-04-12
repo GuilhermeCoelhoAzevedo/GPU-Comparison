@@ -15,16 +15,14 @@
     border-color: var(--gray);
     float:right;
     box-sizing: border-box;
-    cursor: pointer;
     padding: 7px 10px;
     font-style: normal;
     font-weight: bold;
     font-size: 14px;
-    outline: none;
-    border-radius: 5px;
-    text-decoration: none;
-    display: inline-block;
-    transition: opacity .3s;   
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
 }
 
 .btn-primary:hover, 
@@ -32,10 +30,7 @@
     opacity: .5;
     background-color: var(--gray);
     border-color: var(--gray);
-}
-
-.btn-edit {
-    width: 10px;
+    display: flex;
 }
 
 label {
@@ -48,11 +43,30 @@ th{
     font-size: 18px;
 }
 
+td{
+    vertical-align: middle !important;
+}
+
+td:last-child {
+    width: 20px;
+}
+
 td a, td a:hover, td a:focus, td a:active  { 
-    display: block; 
+    display: block;
     text-decoration: none;
     color: inherit;
     font-size: 14px;
+}
+
+#sign-out{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+svg {
+    margin-right: 10px;
 }
 
 /* Responsive ============================== */
@@ -64,19 +78,18 @@ td a, td a:hover, td a:focus, td a:active  {
     #gpu-filters {
         display: grid;
         grid-template-columns: 175px 310px 1fr;
-        /*gap: 2rem;*/
     }
 
     #gpu-specifications {
         display: grid;
         grid-template-columns: 185px 330px 1fr;
-        /*gap: 2rem;*/
     }
 }
 
 /******************************************************************************/
 /***************************** FORMS RULES ************************************/
 /******************************************************************************/
+#compare-gpu,
 .form-group input[type=text],
 .form-group input[type=submit],
 .form-group input[type=date] {
@@ -86,7 +99,6 @@ td a, td a:hover, td a:focus, td a:active  {
     width: 100%;
     height: 57px;
     font-size: 18px;
-    text-transform:uppercase;
     
     outline: 0;
     border: 0;
@@ -97,7 +109,6 @@ td a, td a:hover, td a:focus, td a:active  {
     
     resize: none;
     border-radius: 4px;
-    transition: border-color .3s;
 }
 
 .form-group input[type=date] {
@@ -108,8 +119,8 @@ td a, td a:hover, td a:focus, td a:active  {
     margin-top: 10px;
 }
 
-.form-group input[type=submit] {
-    margin-top: 10px;
+.form-group input[type=text] {
+    text-transform:uppercase;
 }
 
 .form-group input[type=text]:focus,
@@ -139,25 +150,6 @@ td a, td a:hover, td a:focus, td a:active  {
     display: none;
 }
 
-#edit-hidden {
-    display: none;
-}
-
-#compare-gpu {
-    display: block;
-    width: 100%;
-    height: 57px;
-    font-size: 18px;
-    outline: 0;
-    border: 0;
-    border-top: 4px solid transparent;
-    border-bottom: 4px solid transparent;
-    padding: 16px 16px;
-    resize: none;
-    border-radius: 4px;
-    transition: border-color .3s;
-}
-
 /******************************************************************************/
 /***************************** COMPARE.HTML RULES *****************************/
 /******************************************************************************/
@@ -173,7 +165,6 @@ td a, td a:hover, td a:focus, td a:active  {
 }
 
 .resultSearch ul {
-    /* Remove default list styling */
     list-style-type: none;
     padding: 0;
     margin: 0;
@@ -206,6 +197,7 @@ td a, td a:hover, td a:focus, td a:active  {
     border-spacing: 0;
     width: 100%;
     border: 1px solid #ddd;
+    margin-bottom: 30px;
 }
 
 /* Style table headers and table data */

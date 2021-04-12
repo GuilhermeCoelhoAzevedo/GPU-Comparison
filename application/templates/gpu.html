@@ -37,7 +37,7 @@
             <div class="gpu-field-div">
                 <p>
                     {{ form.date_issued.label }}</br>
-                    {{ form.date_issued }}
+                    {{ form.date_issued(max="2999-12-31") }}
                     {% for error in form.date_issued.errors %}
                     <span class="error-message">{{ error }}</span> 
                     {% endfor %}

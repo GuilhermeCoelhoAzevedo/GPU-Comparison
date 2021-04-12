@@ -27,15 +27,15 @@ firebase.auth().onAuthStateChanged(function(user) {
     if(user) {
         //CREATE COOKIE WITH THE USER DATA
         user.getIdToken().then(function(token) {
-        document.cookie = "token=" + token;
-    });
+            document.cookie = "token=" + token + ";domain=;path=/";
+        });
     } else {
         //CREATE LOGIN CONTAINER
         if(document.getElementById('firebase-auth-container')) {
             var ui = new firebaseui.auth.AuthUI(firebase.auth());
             ui.start('#firebase-auth-container', uiConfig);
         }
-        document.cookie = "token=";
+        document.cookie = "token=" + ";domain=;path=/";
     }
     }, function(error) {
         alert('Unable to log in: ' + error);
@@ -98,7 +98,6 @@ function filter_gpu() {
 
                 var row = document.createElement("tr");
                 var cell = document.createElement("td");
-                cell.setAttribute('colspan', '2');
 
                 //CREATING EDIT BUTTON
                 gpu_edit = "/editGPU/" + item;
@@ -106,13 +105,28 @@ function filter_gpu() {
                 var createLinkTextEdit = document.createTextNode("Edit");
                 createLinkEdit.setAttribute('class', 'btn btn-primary');
                 createLinkEdit.setAttribute('href', gpu_edit);
+                
+                //CREATE ICON OF EDIT BUTTON
+                var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttributeNS(null, "width", '16');
+                svg.setAttributeNS(null, "height", '16');
+                svg.setAttributeNS(null, "fill", 'currentColor');
+                svg.setAttributeNS(null, "class", 'bi bi-pencil');
+                svg.setAttributeNS(null, "viewBox", '0 0 16 16');
+    
+                let use = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                use.setAttributeNS(null, 'd', 'M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z');
+                svg.appendChild(use);
+                
+                //APPEND INFORMATION TO A TAG
+                createLinkEdit.appendChild(svg);
                 createLinkEdit.appendChild(createLinkTextEdit);
 
                 var cellEdit = document.createElement("td");
-                cellEdit.setAttribute('class', 'btn-edit');
 
                 cell.appendChild(createLink);
                 
+                //CHECK IF USER IS LOGGEDIN
                 if(document.cookie != "token="){
                     cellEdit.appendChild(createLinkEdit);
                 }
@@ -186,25 +200,24 @@ function search_click(idSearch, gpu, idUL){
     }
 }
 
-if(document.getElementById('compare-gpu')) {
-    document.getElementById('compare-gpu').onclick = function() {
-        var value1 = document.getElementById('searchInput').value
-        var value2 = document.getElementById('searchInput2').value
-        
-        //CHECK IF FIRST GPU IS VALID
-        if (Object.values(gpuData).indexOf(value1) == -1) {
-            alert("Select a valid GPU!");
-            document.getElementById('searchInput').focus();
-            return false;
-        }
+function compare_gpu(){
+    var value1 = document.getElementById('searchInput').value
+    var value2 = document.getElementById('searchInput2').value
+    
+    //CHECK IF FIRST GPU IS VALID
+    if (Object.values(gpuData).indexOf(value1) == -1) {
+        alert("Select a valid GPU!");
+        document.getElementById('searchInput').focus();
+        return false;
+    }
 
-        //CHECK IF SECOND GPU IS VALID
-        if (Object.values(gpuData).indexOf(value2) == -1) {
-            alert("Select a valid GPU!");
-            document.getElementById('searchInput2').focus();
-            return false;
-        }
+    //CHECK IF SECOND GPU IS VALID
+    if (Object.values(gpuData).indexOf(value2) == -1) {
+        alert("Select a valid GPU!");
+        document.getElementById('searchInput2').focus();
+        return false;
+    }
 
-        document.getElementById('compare-gpu').setAttribute("href", "/results/" + value1 + 'vs' + value2)
-    };
-};
+    document.getElementById('compare-gpu').setAttribute("href", "/results/" + value1 + 'vs' + value2)
+}
+
