@@ -57,6 +57,7 @@ def login():
     id_token = request.cookies.get("token")
     error_message = None
     claims = None
+    session.pop('email', None)
 
     if id_token:
         try:
@@ -84,6 +85,7 @@ def logout():
 def gpu():
     #CHECK IF USER IS LOGGED IN
     if not session.get('email'):
+        flash("You must be logged in to create a GPU", "danger")
         return redirect(url_for("index"))
     
     form    = gpuForm()
@@ -125,6 +127,7 @@ def gpu():
 def editGPU(id):
     #CHECK IF USER IS LOGGED IN
     if not session.get('email'):
+        flash("You must be logged in to edit a GPU", "danger")
         return redirect(url_for("index"))
 
     entity_key  = client.key("Gpu", id)

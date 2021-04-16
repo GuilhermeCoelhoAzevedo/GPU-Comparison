@@ -23,25 +23,30 @@ var uiConfig = {
     ]
 };
 
-firebase.auth().onAuthStateChanged(function(user) {
-    if(user) {
-        //CREATE COOKIE WITH THE USER DATA
-        user.getIdToken().then(function(token) {
-            document.cookie = "token=" + token + ";domain=;path=/";
-        });
-    } else {
-        //CREATE LOGIN CONTAINER
-        if(document.getElementById('firebase-auth-container')) {
-            var ui = new firebaseui.auth.AuthUI(firebase.auth());
-            ui.start('#firebase-auth-container', uiConfig);
-        }
-        document.cookie = "token=" + ";domain=;path=/";
-    }
-    }, function(error) {
-        alert('Unable to log in: ' + error);
-    }
-);
+firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION).then(() => {
+    initializeAuth();
+});
 
+function initializeAuth(){
+    firebase.auth().onAuthStateChanged(function(user) {
+        if(user) {
+            //CREATE COOKIE WITH THE USER DATA
+            user.getIdToken().then(function(token) {
+                document.cookie = "token=" + token + ";domain=;path=/";
+            });
+        } else {
+            //CREATE LOGIN CONTAINER
+            if(document.getElementById('firebase-auth-container')) {
+                var ui = new firebaseui.auth.AuthUI(firebase.auth());
+                ui.start('#firebase-auth-container', uiConfig);
+            }
+            document.cookie = "token=" + ";domain=;path=/";
+        }
+        }, function(error) {
+            alert('Unable to log in: ' + error);
+        }
+    );
+};
 /***********************************************************************************/
 /********************************Index.html functions*******************************/
 /***********************************************************************************/
@@ -132,9 +137,7 @@ function filter_gpu() {
                 cell.appendChild(createLink);
                 
                 //CHECK IF USER IS LOGGEDIN
-                if(document.cookie != "token="){
-                    cellEdit.appendChild(createLinkEdit);
-                }
+                cellEdit.appendChild(createLinkEdit);
 
                 row.appendChild(cell);
                 row.appendChild(cellEdit);
