@@ -1,4 +1,4 @@
-# 🏨 GPU Comparison
+# 📊 GPU Comparison
 
 ## 🧭 Overview
 
