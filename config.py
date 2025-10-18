@@ -1,6 +1,7 @@
 import os
 
 class Config(object):
-    SECRET_KEY = os.environ.get('SECRET_KEY') or b'5G\xfb\xecZ/\x18\x82\xeb\x8bc\xe3\xceaB\x11'
-    #os.environ["GOOGLE_APPLICATION_CREDENTIALS"]="E:\Griffith\CPA\gpuinfo-c95b2edfc385.json"
-    
+    SECRET_KEY = os.environ.get("SECRET_KEY")
+    GOOGLE_APPLICATION_CREDENTIALS = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
+    GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")

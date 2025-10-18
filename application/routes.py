@@ -1,13 +1,10 @@
-from application import app, client
+from application import app, client, google
 from flask import Flask, render_template, request, session, url_for, redirect, flash, json, jsonify
 from application.forms import gpuForm
 from datetime import datetime
 
+from authlib.integrations.flask_client import OAuth
 from google.cloud import datastore
-import google.oauth2.id_token
-from google.auth.transport import requests
-
-firebase_request_adapter = requests.Request()
 
 @app.route("/")
 @app.route("/index", methods=['GET', 'POST'])
@@ -54,32 +51,42 @@ def index():
 
 @app.route("/login", methods=['GET', 'POST'])
 def login():
-    id_token = request.cookies.get("token")
-    error_message = None
-    claims = None
-    session.pop('email', None)
+    redirect_uri = url_for('authorize', _external=True)
+    return google.authorize_redirect(redirect_uri, prompt="select_account")
 
-    if id_token:
-        try:
-            claims = google.oauth2.id_token.verify_firebase_token(id_token, firebase_request_adapter)
+@app.route("/authorize")
+def authorize():
+    token = google.authorize_access_token()
 
-            session['email']    = claims['email']
+    # Pass the nonce stored in the session to verify the ID token
+    user_info = google.parse_id_token(token, nonce=session.get('nonce'))
 
-            flash(f"{claims['email']}, you are successfully logged in!", "success")
+    # STORE USER SESSION
+    session['email'] = user_info['email']
 
-            return redirect(url_for("index"))
+    # CHECK IF USER EXISTS
+    query = client.query(kind='User')
+    query.add_filter("email", "=", session['email'])
+    userData = list(query.fetch())
 
-        except ValueError as exc:
-            error_message = str(exc)
-            flash("Sorry, something went wrong!", "danger")
+    if not userData:
+        # CREATE USER ENTITY
+        user = datastore.Entity(key=client.key('User'))
+        user.update({'email': session['email']})
+        client.put(user)
+        session['id'] = user.key.id
+    else:
+        for user in userData:
+            session['id'] = user.key.id
 
-    return render_template('login.html', login=True)
+    flash(f"{session['email']}, you are successfully logged in!", "success")
+    return redirect(url_for("index"))
 
 @app.route("/logout")
 def logout():
-    session.pop('email', None)
-
-    return redirect(url_for('login'))
+    session.clear()  # clear app session only
+    flash("You have been logged out successfully.", "info")
+    return redirect(url_for("index"))  # back to index, not login
 
 @app.route("/gpu", methods=['GET', 'POST'])
 def gpu():

@@ -1,12 +1,12 @@
-# 🏨 Room Scheduler App
+# 🏨 GPU Comparison
 
 ## 🧭 Overview
 
-**Room Scheduler** is a Flask web application that allows users to:
+**GPU Comparison** is a Flask web application that allows users to:
 1. Sign in securely with **Google OAuth 2.0**.  
-2. Create and manage **rooms** and **bookings**.  
+2. Create and compare **GPUs**.  
 3. Store all data in **Google Cloud Datastore**.  
-4. Support real-time validation and dynamic booking filters.
+4. Support real-time validation and dynamic GPU filters.
 
 ---
 
@@ -70,7 +70,7 @@ You’ll be prompted to log in with your Google account before accessing the sys
 
 ## 📂 Project Structure
 ```bash
-RoomScheduler/
+gpu_info/
 ├── application/              # Main Flask application package
 │   ├── static/               # CSS, JS, and assets
 │   ├── templates/            # Jinja2 templates (HTML)
@@ -84,7 +84,6 @@ RoomScheduler/
 ├── .app.py                   # Flask starter file
 ├── app.yaml                  # App general configurations
 ├── config.py                 # Configuration loaded from environment
-├── index.yaml                # Indexes
 ├── README.md
 ├── requirements.txt          # Python dependencies
 └── service-account.json      # Google service account credentials (ignored in .git)
